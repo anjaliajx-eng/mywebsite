@@ -1,172 +1,164 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import bg from '../assets/bg-about.webp';
 import Anjali from '../assets/Anjali.png';
 import Kunal from '../assets/Kunal Rajput.jpg';
 import Vivek from '../assets/Vivek.jpg';
 
 const AboutPage = () => {
+  const { scrollYProgress } = useScroll();
+  const yRange = useTransform(scrollYProgress, [0, 1], [0, -100]); // For parallax
+
   const team = [
     { name: "Anjali Singh", role: "Full-Stack Developer", img: Anjali },
-    { name: "Kunal Singh", role: "Founder & Digital Marketing Specialist", img: Kunal },
-    { name: "Vivek Kumar", role: "Backend Developer", img: Vivek },
+    { name: "Kunal Singh", role: "Founder & Marketing Specialist", img: Kunal },
+    { name: "Vivek Kumar", role: "Full-Stack Developer", img: Vivek },
   ];
 
   const values = [
     {
       title: "What We Stand For",
-      desc: "Hum authenticity aur radical transparency mein believe karte hain. Hamara har decision data aur creativity ke perfect balance par base hota hai.",
+      desc: "Hum authenticity aur radical transparency mein believe karte hain. Data aur creativity ka perfect balance.",
       icon: "✨",
       color: "from-purple-500/20"
     },
     {
       title: "Our Mission",
-      desc: "Brands ko digital noise se nikal kar unhe market leader banana. Hum complex problems ke liye simple aur scalable solutions design karte hain.",
+      desc: "Brands ko digital noise se nikal kar market leader banana. Simple aur scalable solutions design karna.",
       icon: "🚀",
       color: "from-blue-500/20"
     },
     {
       title: "Our Vision",
-      desc: "Ek aisa digital ecosystem create karna jahan technology aur human emotions ka blend ho, jo users ko ek memorable experience provide kare.",
+      desc: "Ek aisa ecosystem jahan technology aur emotions ka blend ho, jo memorable experience provide kare.",
       icon: "👁️",
       color: "from-pink-500/20"
     }
   ];
 
   return (
-    <div className="bg-[#050505] text-white selection:bg-purple-500/30 overflow-x-hidden">
+    <div className="bg-[#050505] text-white selection:bg-purple-500/30 overflow-x-hidden font-sans">
       
-      {/* --- HERO SECTION --- */}
-      <section 
-       className="relative min-h-[70vh] flex flex-col items-center justify-center px-6 overflow-hidden"
-       style={{
-        backgroundImage:`url(${bg})`,
-        backgroundSize:'cover',
-        backgroundPosition:'center',
-        backgroundColor:'#050505'
-       }}
-      >
-        <div className="absolute inset-0 bg-black/60 z-0"></div>
-        <div className="max-w-7xl mx-auto text-center z-10">
-          <motion.h1 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-6xl md:text-9xl font-black tracking-tighter uppercase italic"
+      {/* --- HERO SECTION WITH PARALLAX --- */}
+      <section className="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden">
+        <motion.div 
+          style={{ y: yRange, backgroundImage: `url(${bg})` }}
+          className="absolute inset-0 bg-cover bg-center z-0 opacity-40 scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/60 to-[#050505] z-10"></div>
+        
+        <div className="max-w-7xl mx-auto text-center z-20">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1 }}
           >
-            Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400">Story</span>
-          </motion.h1>
+            <h1 className="text-6xl md:text-[10rem] font-black tracking-tighter uppercase italic leading-none">
+              <span className="block text-transparent stroke-text" style={{ WebkitTextStroke: '1px rgba(255,255,255,0.3)' }}>OUR</span>
+              <span className="block bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-white to-blue-400">STORY</span>
+            </h1>
+          </motion.div>
+          
           <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="text-gray-400 mt-6 text-lg md:text-xl max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.8 }}
+            className="text-gray-400 mt-8 text-lg md:text-2xl max-w-2xl mx-auto font-light leading-relaxed"
           >
-            Digital boundaries ko push karna hamari habit hai. Hum sirf build nahi karte, hum innovate karte hain.
+            We don't just build websites; we craft <span className="text-white font-medium italic">Digital Legacies</span> that stand the test of time.
           </motion.p>
         </div>
+
+        {/* Scroll Indicator */}
+        <motion.div 
+          animate={{ y: [0, 10, 0] }}
+          transition={{ repeat: Infinity, duration: 2 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 w-6 h-10 border-2 border-white/20 rounded-full flex justify-center p-1"
+        >
+          <div className="w-1 h-2 bg-purple-500 rounded-full"></div>
+        </motion.div>
       </section>
 
-      {/* --- CORE VALUES SECTION (Mission, Vision, Stand For) --- */}
-      <section className="py-24 px-6 relative">
-        {/* Background Glows */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none overflow-hidden">
-             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-purple-600/10 blur-[120px]"></div>
-             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-600/10 blur-[120px]"></div>
-        </div>
-
+      {/* --- CORE VALUES (Floating Cards) --- */}
+      <section className="py-32 px-6 relative">
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-purple-600/5 blur-[120px] rounded-full"></div>
+        
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-10">
             {values.map((item, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
+                transition={{ duration: 0.7, delay: index * 0.2 }}
                 viewport={{ once: true }}
-                className={`relative p-10 rounded-[40px] border border-white/5 bg-gradient-to-br ${item.color} to-transparent backdrop-blur-3xl group hover:border-purple-500/30 transition-all duration-500`}
+                className={`group relative p-12 rounded-[2.5rem] border border-white/10 bg-gradient-to-br ${item.color} to-white/5 backdrop-blur-xl hover:scale-[1.02] transition-all duration-500`}
               >
-                <div className="text-4xl mb-6 group-hover:scale-110 transition-transform duration-300 inline-block">
+                <div className="text-5xl mb-8 bg-white/10 w-20 h-20 flex items-center justify-center rounded-2xl group-hover:bg-purple-500 transition-colors duration-500">
                   {item.icon}
                 </div>
-                <h3 className="text-2xl font-bold mb-4 tracking-tight text-white">{item.title}</h3>
-                <p className="text-gray-400 leading-relaxed">
-                  {item.desc}
+                <h3 className="text-3xl font-bold mb-4 tracking-tight">{item.title}</h3>
+                <p className="text-gray-400 text-lg leading-relaxed font-light italic">
+                  "{item.desc}"
                 </p>
-                
-                {/* Decorative corner glow */}
-                <div className="absolute bottom-0 right-0 w-20 h-20 bg-white/5 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* --- TEXT CONTENT SECTION --- */}
-      <section className="max-w-7xl mx-auto px-6 py-20 border-t border-white/5">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-                <h2 className="text-4xl md:text-5xl font-bold italic tracking-tighter mb-6 uppercase">
-                    We Build <span className="text-purple-500">Digital legacies</span>
-                </h2>
-                <div className="w-20 h-1 bg-purple-600 mb-8"></div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="text-gray-400 text-lg space-y-6"
-            >
-                <p>
-                    Har project hamare liye ek naya challenge hai. Hum sirf design nahi karte, hum business problems ko solve karte hain digital medium ke through.
-                </p>
-                <p>
-                    Hamari team ka har member apne field mein expert hai, jo aapke vision ko reality mein badalne ke liye din-raat kaam karta hai.
-                </p>
-            </motion.div>
-        </div>
-      </section>
-
-      {/* --- TEAM SECTION --- */}
+      {/* --- TEAM SECTION (Clean & Modern) --- */}
       <section className="max-w-7xl mx-auto py-32 px-6">
-        <motion.div 
-            initial={{ opacity: 0, y: 20 }} 
-            whileInView={{ opacity: 1, y: 0 }} 
-            viewport={{ once: true }} 
-            className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6"
-        >
-          <div className="max-w-lg">
-            <h2 className="text-5xl font-bold mb-4 tracking-tighter uppercase italic">Meet the Minds</h2>
-            <p className="text-gray-400">The collective force behind our innovation.</p>
-          </div>
-        </motion.div>
+        <div className="mb-20 space-y-4">
+           <motion.span 
+             initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
+             className="text-purple-500 font-mono tracking-[0.3em] uppercase text-sm"
+           >
+             The Creative Force
+           </motion.span>
+           <h2 className="text-5xl md:text-7xl font-bold tracking-tighter uppercase italic">
+             Meet the <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">Minds</span>
+           </h2>
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {team.map((member, index) => (
             <motion.div 
               key={index} 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: index * 0.1 }}
               viewport={{ once: true }}
-              whileHover={{ y: -10 }} 
-              className="relative group cursor-pointer"
+              className="relative group rounded-[3rem] overflow-hidden"
             >
-              <div className="relative overflow-hidden rounded-[35px] aspect-[4/5] bg-neutral-900 shadow-2xl">
-                <img src={member.img} alt={member.name} className="object-cover w-full h-full grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700 ease-out" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
-                <div className="absolute bottom-8 left-8">
-                   <h4 className="text-2xl font-bold tracking-tight">{member.name}</h4>
-                   <p className="text-purple-500 text-sm font-mono uppercase tracking-widest mt-1">{member.role}</p>
-                </div>
+              <div className="aspect-[3/4] overflow-hidden bg-neutral-900">
+                <img 
+                  src={member.img} 
+                  alt={member.name} 
+                  className="object-cover w-full h-full grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" 
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80"></div>
+              
+              <div className="absolute bottom-0 left-0 p-10 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                 <h4 className="text-3xl font-bold">{member.name}</h4>
+                 <div className="w-10 h-1 bg-purple-500 my-3 group-hover:w-full transition-all duration-700"></div>
+                 <p className="text-gray-400 font-mono text-sm tracking-widest uppercase">{member.role}</p>
               </div>
             </motion.div>
           ))}
         </div>
+      </section>
+
+      {/* --- CALL TO ACTION --- */}
+      <section className="py-20 border-t border-white/5 text-center">
+          <h2 className="text-2xl md:text-4xl font-light text-gray-400">Ready to start your project?</h2>
+          <motion.button 
+            whileHover={{ scale: 1.1 }}
+            className="mt-8 px-10 py-4 bg-white text-black font-bold rounded-full hover:bg-purple-500 hover:text-white transition-all shadow-[0_0_30px_rgba(255,255,255,0.1)]"
+          >
+            GET IN TOUCH
+          </motion.button>
       </section>
     </div>
   );

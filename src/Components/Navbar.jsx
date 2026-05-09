@@ -10,7 +10,7 @@ export default function Navbar() {
     { t: 'Web Development', d: 'Custom React & Next.js sites', i: <Globe size={20} />, path: '/services/web-development' },
     { t: 'UI/UX Design', d: 'Creative Interfaces', i: <Palette size={20} />, path: '/services/ui-ux-design' },
     { t: 'App Development', d: 'iOS & Android Solutions', i: <Smartphone size={20} />, path: '/services/app-development' },
-    { t: 'Digital Marketing', d: 'SEO & Social Growth', i: <Rocket size={20} />, path: '/services/marketing' },
+    { t: 'Digital Marketing', d: 'SEO & Social Growth', i: <Rocket size={20} />, path: '/services/digital-marketing' },
     { t: 'Software Development', d: 'Scalable Software Solutions', i: <Rocket size={20} />, path: '/services/software-development' }
   ];
 

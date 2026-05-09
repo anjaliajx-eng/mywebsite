@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 import webDevImg from "../assets/web-image.jpg";
-import marketingImg from "../assets/digital-image.webp";
+import digitalMarketingImg from "../assets/digital-image.webp";
 import uiuxImg from "../assets/UI:UX-image.jpg";
 import appDevImg from "../assets/app-image.webp";
 import softwareDevImg from "../assets/software-image.webp";
@@ -17,8 +17,8 @@ const services = [
   {
     title: "Digital Marketing",
     desc: "We help businesses grow online and reach their target audience through comprehensive digital marketing services. We specialize in strategies that increase traffic, generate leads, and boost conversions.",
-    img: marketingImg,
-    path: "/services/marketing",
+    img: digitalMarketingImg,
+    path: "/services/digital-marketing",
   },
   {
     title: "UI/UX Design",

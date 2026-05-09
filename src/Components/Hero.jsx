@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import bgDefault from '../assets/bg-home.webp'; 
+import bgDefault from '../assets/bg-home1.webp'; 
 import bgChange from '../assets/bg-home2.webp'
+import bg from '../assets/bg-home3.webp'
 const Hero = () => {
   const slides = [
     {
@@ -12,13 +13,13 @@ const Hero = () => {
     },
     {
       id: 2,
-      image: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070',
+      image: bgChange,
       title: 'We Turn"Clicks"Into Clients',
       description: 'A Full-services marketing agency dedicated to taking your brand to the next level.lets make it happen '
     },
     {
       id:3,
-      image:bgChange,
+      image:bg,
       title:'Your"Growth" Engine',
       description:'We Blend Creativity With Technology to  Accelerate Transformative Digital Experiences.'
     }

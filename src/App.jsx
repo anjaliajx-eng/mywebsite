@@ -34,10 +34,11 @@ function App() {
               <TechAndFAQ />
             </>
           } />
-          {/* Portfolio, About, Contact ke liye bhi aap yahan routes bana sakte hain */}
+          {/* Portfolio, About, Contact, Services overview ke liye bhi aap yahan routes bana sakte hain */}
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/services" element={<Services />} />
 
           {/* SERVICE DETAIL PAGE */}
           {/* Jab dropdown click hoga, toh sirf ye niche wala component dikhega */}
